@@ -1,0 +1,4 @@
+db snapshot doc:
+https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/db_snapshot
+db doc:
+https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/db_instance
