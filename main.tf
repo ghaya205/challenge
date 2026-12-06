@@ -35,3 +35,7 @@ resource "aws_db_instance" "my_db" {
   parameter_group_name = "default.mysql8.0"
   skip_final_snapshot  = true
 }
+resource "aws_db_snapshot" "mydb_snapshot" {
+  db_instance_identifier = aws_db_instance.my_db.identifier
+  db_snapshot_identifier = "mydbsnapshot1234"
+}
