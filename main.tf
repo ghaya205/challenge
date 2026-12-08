@@ -77,4 +77,18 @@ resource "aws_subnet" "maryem_subnet" {
 output "maryem_vpc_id" {
   value = aws_vpc.maryem_vpc.id
 }
-#nour
+#--------------nour-------------------
+resource "aws_ebs_volume" "nour" {
+  availability_zone = "us-east-1b" 
+  size              = 1
+
+  tags = {
+    Name = "challenge-volume"
+  }
+}
+
+resource "aws_volume_attachment" "ebs_att" {
+  device_name = "/dev/sdh"
+  volume_id   = aws_ebs_volume.nour.id
+  instance_id = aws_instance.ec2challenge.id
+}
