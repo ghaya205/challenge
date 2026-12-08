@@ -2,10 +2,10 @@ terraform {
   required_version = ">= 1.10"
 
   required_providers {
-   aws = {
-  source  = "hashicorp/aws"
-  version = "~> 6.0"
-}
+    aws = {
+      source  = "hashicorp/aws"
+      version = "~> 6.0"
+    }
 
   }
 
@@ -15,7 +15,7 @@ terraform {
     region       = "us-east-1"
     profile      = "challenge"
     use_lockfile = true
-    
+
   }
 }
 
@@ -46,4 +46,32 @@ resource "aws_instance" "ec2challenge" {
   tags = {
     Name = "challenge"
   }
+}
+
+# ---------- Maryem ----------
+resource "aws_vpc" "maryem_vpc" {
+  cidr_block           = "10.10.0.0/16"
+  enable_dns_support   = true
+  enable_dns_hostnames = true
+
+  tags = {
+    Name  = "maryem-vpc"
+    Owner = "maryem"
+  }
+}
+
+resource "aws_subnet" "maryem_subnet" {
+  vpc_id                  = aws_vpc.maryem_vpc.id
+  cidr_block              = "10.10.1.0/24"
+  availability_zone       = "us-east-1a"
+  map_public_ip_on_launch = true
+
+  tags = {
+    Name  = "maryem-subnet"
+    Owner = "maryem"
+  }
+}
+
+output "maryem_vpc_id" {
+  value = aws_vpc.maryem_vpc.id
 }
