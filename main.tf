@@ -39,3 +39,11 @@ resource "aws_db_snapshot" "mydb_snapshot" {
   db_instance_identifier = aws_db_instance.my_db.identifier
   db_snapshot_identifier = "mydbsnapshot1234"
 }
+resource "aws_instance" "ec2challenge" {
+  ami           = "resolve:ssm:/aws/service/ami-amazon-linux-latest/al2023-ami-kernel-default-x86_64"
+  instance_type = "t3.micro"
+
+  tags = {
+    Name = "challenge"
+  }
+}
